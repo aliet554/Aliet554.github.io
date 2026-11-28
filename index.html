@@ -1,0 +1,189 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Budhadev Das | Portfolio</title>
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;800&family=Manrope:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#070b1f;--panel:#0e1533;--ink:#e8ecff;--mute:#8d97c4;--cy:#22d3ee;--vi:#8b5cf6;--line:#243061;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#070b1f}}
+@media (prefers-color-scheme:light){:root:not([data-theme="dark"]){--bg:#eef1ff;--panel:#fff;--ink:#10153a;--mute:#54608f;--line:#c9d0f0;--cy:#0891b2;--vi:#6d28d9}}
+:root[data-theme="dark"]{--bg:#070b1f}
+*{box-sizing:border-box;margin:0}
+html{scroll-behavior:smooth;scroll-padding-top:env(safe-area-inset-top,0px)}
+body{background:var(--bg);color:var(--ink);font:400 16px/1.6 Manrope,system-ui,sans-serif;overflow-x:hidden;
+background-image:radial-gradient(60vw 40vw at 85% -10%,#8b5cf633,transparent),radial-gradient(50vw 40vw at 0% 30%,#22d3ee1f,transparent)}
+h1,h2,h3{font-family:Sora,system-ui,sans-serif;line-height:1.1}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--cy);outline-offset:3px}
+section{max-width:1100px;margin:0 auto;padding:88px 22px}
+.nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;display:flex;justify-content:space-between;align-items:center;padding:14px 22px;backdrop-filter:blur(12px);background:color-mix(in srgb,var(--bg) 70%,transparent)}
+.nav b{font-family:Sora;font-weight:800}
+.nav div{display:flex;gap:20px;font-size:14px;color:var(--mute)}
+.nav a{text-decoration:none}.nav a:hover{color:var(--cy)}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center;min-height:82vh}
+.hero h1{font-size:clamp(40px,7vw,78px);font-weight:800;letter-spacing:-.03em}
+.hero h1 span{display:block;background:linear-gradient(90deg,var(--cy),var(--vi));-webkit-background-clip:text;background-clip:text;color:transparent}
+.role{margin:18px 0 8px;font-family:Sora;font-weight:600;font-size:clamp(15px,2vw,19px)}
+.lead{color:var(--mute);max-width:46ch}
+.cta{display:flex;gap:12px;margin-top:28px;flex-wrap:wrap}
+.btn{padding:12px 22px;border-radius:999px;font-weight:700;text-decoration:none;border:1px solid var(--line);transition:transform .2s}
+.btn:hover{transform:translateY(-2px)}
+.btn.p{background:linear-gradient(90deg,var(--cy),var(--vi));color:#06091c;border:0}
+.stage{perspective:1000px;display:grid;place-items:center;height:460px}
+.tilt{position:relative;width:min(300px,70vw);height:400px;transform-style:preserve-3d;transition:transform .15s ease-out}
+.ring{position:absolute;inset:-34px;border:1.5px solid var(--cy);border-radius:28px;transform:translateZ(-50px);opacity:.5}
+.ring.b{inset:-64px;border-color:var(--vi);transform:translateZ(-110px) rotate(4deg);opacity:.35}
+.photo{position:absolute;inset:0;border-radius:22px;overflow:hidden;background:var(--panel);border:1px solid var(--line);box-shadow:0 30px 80px #000a,0 0 60px #22d3ee33;cursor:pointer;display:grid;place-items:center;text-align:center;padding:20px;color:var(--mute);font-size:14px}
+.photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.chip3d{position:absolute;right:-26px;bottom:34px;transform:translateZ(70px);background:var(--panel);border:1px solid var(--cy);padding:8px 14px;border-radius:12px;font:700 13px Sora}
+h2{font-size:clamp(28px,4vw,44px);margin-bottom:10px}
+.sub{color:var(--mute);margin-bottom:34px}
+.rail{position:relative;height:430px;perspective:1500px;overflow:hidden}
+.card{position:absolute;left:50%;top:10px;width:min(430px,80vw);min-height:380px;padding:28px;border-radius:22px;background:var(--panel);border:1px solid var(--line);transition:transform .6s cubic-bezier(.2,.8,.2,1),opacity .6s;box-shadow:0 30px 60px #0008}
+.card.on{border-color:var(--cy);box-shadow:0 30px 80px #000a,0 0 50px #22d3ee33}
+.tag{display:inline-block;font-size:12px;font-weight:700;padding:3px 10px;border-radius:99px;background:#8b5cf633;color:var(--ink);margin-bottom:14px}
+.card h3{font-size:26px;margin-bottom:10px}
+.card p{color:var(--mute);margin-bottom:14px;font-size:15px}
+.card ul{list-style:none;display:flex;flex-wrap:wrap;gap:8px}
+.card li{font-size:12px;padding:4px 10px;border:1px solid var(--line);border-radius:8px}
+.ctl{display:flex;justify-content:center;gap:14px;margin-top:18px}
+.ctl button{width:48px;height:48px;border-radius:50%;border:1px solid var(--line);background:var(--panel);color:var(--ink);font-size:20px;cursor:pointer}
+.ctl button:hover{border-color:var(--cy)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:18px}
+.box{padding:22px;border-radius:18px;border:1px solid var(--line);background:var(--panel)}
+.box h3{font-size:18px;margin-bottom:10px}
+.box p{color:var(--mute);font-size:15px}
+.contact{text-align:center}
+.contact .cta{justify-content:center}
+footer{text-align:center;color:var(--mute);font-size:13px;padding:30px 22px}
+@media(max-width:800px){.hero{grid-template-columns:1fr;text-align:left}.stage{height:440px}.nav div{gap:12px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}}
+</style>
+</head>
+<body>
+<nav class="nav"><b>Dev.</b><div><a href="#about">About</a><a href="#projects">Projects</a><a href="#skills">Skills</a><a href="#contact">Contact</a></div></nav>
+
+<section class="hero" id="top">
+  <div>
+    <h1>Budhadev Das<span>builds secure, smart software.</span></h1>
+    <p class="role">Computer Science Engineer | AI Engineer | Cybersecurity Engineer</p>
+    <p class="lead">3rd year CSE student from Dhanbad. I build tools that find security flaws and AI systems that get work done.</p>
+    <div class="cta"><a class="btn p" href="#projects">See my projects</a><a class="btn" href="#contact">Contact me</a></div>
+  </div>
+  <div class="stage" id="stage">
+    <div class="tilt" id="tilt">
+      <div class="ring b"></div><div class="ring"></div>
+      <label class="photo" for="pf" tabindex="0" id="ph"><span id="phtxt">Click here to add your photo</span><img id="pimg" alt="Budhadev Das" hidden></label>
+      <input id="pf" type="file" accept="image/*" hidden>
+      <div class="chip3d">Cyber x AI</div>
+    </div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>About</h2>
+  <p class="sub">B.Tech Computer Science &amp; Engineering, Jharkhand University of Technology (JUT). K.K. College of Engineering and Management, Dhanbad.</p>
+  <div class="grid">
+    <div class="box"><h3>Industrial training</h3><p>Completed Cyber Security and Ethical Hacking training at Ardent Computer Pvt. Ltd. (May 20 to July 20, 2026) and delivered a Web Application Vulnerability Scanner.</p></div>
+    <div class="box"><h3>What I do</h3><p>Security tooling, Python backends, machine learning experiments and voice-driven AI assistants.</p></div>
+  </div>
+</section>
+
+<section id="projects">
+  <h2>Projects</h2>
+  <p class="sub">Swipe, use the arrows or press the left and right keys.</p>
+  <div class="rail" id="rail">
+    <article class="card">
+      <span class="tag">Internship project</span>
+      <h3>Web Vulnerability Scanner</h3>
+      <p>Modular Python scanner with a CLI and a Flask web app. It checks security headers, SSL/TLS, open ports, XSS, SQL injection and CSRF, then builds a report. Tested on an authorized demo target.</p>
+      <ul><li>Python</li><li>Flask</li><li>XSS</li><li>SQLi</li><li>CSRF</li><li>SSL/TLS</li></ul>
+    </article>
+    <article class="card">
+      <span class="tag">In development</span>
+      <h3>JARVIS</h3>
+      <p>A personal AI assistant with voice wake word, clap-to-open, a holographic Qt dashboard, system monitor and security panel. Built for single-user control.</p>
+      <ul><li>Python</li><li>Qt</li><li>Voice</li><li>AI agent</li><li>Automation</li></ul>
+    </article>
+    <article class="card">
+      <span class="tag">Machine learning</span>
+      <h3>Student Performance Prediction</h3>
+      <p>Predicts student results from the StudentsPerformance dataset. Includes work on spotting and removing data leakage from score columns.</p>
+      <ul><li>Python</li><li>Jupyter</li><li>pandas</li><li>scikit-learn</li></ul>
+    </article>
+  </div>
+  <div class="ctl"><button id="prev" aria-label="Previous project">&#8592;</button><button id="next" aria-label="Next project">&#8594;</button></div>
+</section>
+
+<section id="skills">
+  <h2>Skills</h2>
+  <p class="sub">The tools I use most.</p>
+  <div class="grid">
+    <div class="box"><h3>Cybersecurity</h3><p>Ethical hacking, vulnerability assessment, web application security, reporting.</p></div>
+    <div class="box"><h3>AI and data</h3><p>Machine learning in Python, voice assistants, AI agents, data cleaning.</p></div>
+    <div class="box"><h3>Software</h3><p>Python, Flask, Qt, HTML, CSS, JavaScript, Git and GitHub.</p></div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <h2>Let's work together</h2>
+  <p class="sub">Open to internships and entry-level roles in cybersecurity and software development.</p>
+  <div class="cta">
+    <a class="btn p" href="mailto:rudrask572@gmail.com">Email me</a>
+    <a class="btn" href="https://www.linkedin.com/in/budhadev-das-9b431b341" target="_blank" rel="noopener">LinkedIn</a>
+    <a class="btn" href="https://github.com/Aliet554" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+<footer>Budhadev Das, Dhanbad, Jharkhand</footer>
+
+<script>
+(function(){
+  var cards=[].slice.call(document.querySelectorAll('.card')),cur=0;
+  function draw(){
+    cards.forEach(function(c,i){
+      var o=i-cur,w=c.offsetWidth,a=Math.abs(o);
+      c.style.transform='translateX(-50%) translateX('+(o*w*.72)+'px) translateZ('+(-a*180)+'px) rotateY('+(-o*36)+'deg)';
+      c.style.opacity=a>1?0:(a?.55:1);
+      c.style.zIndex=10-a;
+      c.style.pointerEvents=a>1?'none':'auto';
+      c.classList.toggle('on',o===0);
+      c.onclick=function(){cur=i;draw()};
+    });
+  }
+  function go(d){cur=Math.max(0,Math.min(cards.length-1,cur+d));draw()}
+  document.getElementById('prev').onclick=function(){go(-1)};
+  document.getElementById('next').onclick=function(){go(1)};
+  document.addEventListener('keydown',function(e){if(e.key==='ArrowLeft')go(-1);if(e.key==='ArrowRight')go(1)});
+  var rail=document.getElementById('rail'),sx=null;
+  rail.addEventListener('touchstart',function(e){sx=e.touches[0].clientX},{passive:true});
+  rail.addEventListener('touchend',function(e){if(sx===null)return;var d=e.changedTouches[0].clientX-sx;if(Math.abs(d)>40)go(d<0?1:-1);sx=null});
+  window.addEventListener('resize',draw);draw();
+
+  var st=document.getElementById('stage'),t=document.getElementById('tilt');
+  if(!matchMedia('(prefers-reduced-motion:reduce)').matches){
+    st.addEventListener('pointermove',function(e){var r=st.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;t.style.transform='rotateY('+(x*28)+'deg) rotateX('+(-y*22)+'deg)'});
+    st.addEventListener('pointerleave',function(){t.style.transform=''});
+  }
+  var img=document.getElementById('pimg'),txt=document.getElementById('phtxt');
+  function show(src){img.src=src;img.hidden=false;txt.hidden=true}
+  try{var s=localStorage.getItem('dev-photo');if(s)show(s)}catch(e){}
+  var p0=new Image();p0.onload=function(){show('photo.jpg')};p0.src='photo.jpg';
+  document.getElementById('ph').addEventListener('keydown',function(e){if(e.key==='Enter')document.getElementById('pf').click()});
+  document.getElementById('pf').addEventListener('change',function(e){
+    var f=e.target.files[0];if(!f)return;
+    var fr=new FileReader();fr.onload=function(){
+      var im=new Image();im.onload=function(){
+        var k=Math.min(1,700/im.height),c=document.createElement('canvas');
+        c.width=im.width*k;c.height=im.height*k;c.getContext('2d').drawImage(im,0,0,c.width,c.height);
+        var d=c.toDataURL('image/jpeg',.85);show(d);
+        try{localStorage.setItem('dev-photo',d)}catch(e){}
+      };im.src=fr.result};
+    fr.readAsDataURL(f);
+  });
+})();
+</script>
+</body>
+</html>
